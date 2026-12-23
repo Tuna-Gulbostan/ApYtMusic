@@ -74,9 +74,23 @@ flowchart LR
 - **Native Signed `ApYtMusic.app` Bundle:**
   - `./scripts/build_app.sh` renders a multi-resolution `ApYtMusic.icns` via native `AppKit`/`CoreGraphics`, compiles an in-process embedded-Python `arm64` Mach-O executable (preserving native `MenuBarAgent`, Keychain, and macOS bundle identity), validates `Info.plist` (`LSUIElement=true`), and signs `dist/ApYtMusic.app`.
 
-## Installation & Building `ApYtMusic.app`
+## Installation
 
-Requires **macOS 13+** (Apple Silicon recommended), **Xcode Command Line Tools** (`clang`), and **Python 3.11+**.
+### Option 1: Download Standalone App (Recommended — No Python Required)
+
+Requires **macOS 13+** (Apple Silicon `arm64`).
+
+1. Download **`ApYtMusic-v0.1.0-macos-arm64.zip`** from the [**Releases**](https://github.com/Tuna-Gulbostan/ApYtMusic/releases) page.
+2. Unzip and drag **`ApYtMusic.app`** into your **`/Applications`** folder.
+3. Because this is an open-source app without a paid Apple Developer notarization certificate, run once in Terminal to clear macOS's download quarantine flag:
+   ```bash
+   xattr -cr /Applications/ApYtMusic.app
+   ```
+4. Double-click **`/Applications/ApYtMusic.app`** — the **`♫`** icon will appear in your menu bar.
+
+### Option 2: Build from Source
+
+Requires **macOS 13+**, **Xcode Command Line Tools** (`clang`), and **Python 3.11+**.
 
 ```bash
 git clone https://github.com/Tuna-Gulbostan/ApYtMusic.git
@@ -87,8 +101,12 @@ python3 -m venv .venv
 .venv/bin/pip install --upgrade pip setuptools wheel
 .venv/bin/pip install -e ".[dev]"
 
-# 2. Build and install signed /Applications/ApYtMusic.app
+# 2. Build and install /Applications/ApYtMusic.app (links to local .venv)
 ./scripts/build_app.sh --install
+
+# Or build a 100% standalone portable release zip (bundles Python + all deps):
+.venv/bin/pip install -e ".[release]"
+./scripts/build_release.sh
 ```
 
 ## Credential Setup & In-App Key Renewal

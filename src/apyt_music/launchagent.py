@@ -36,6 +36,10 @@ def resolve_program_arguments(
     if app_executable.is_file() and os.access(app_executable, os.X_OK):
         return [str(app_executable), "--background"]
 
+    # Frozen standalone .app bundle running from a non-/Applications folder (e.g. ~/Downloads)
+    if getattr(sys, "frozen", False) and os.access(sys.executable, os.X_OK):
+        return [sys.executable, "--background"]
+
     proj = project_dir or default_project_dir()
     venv_cli = venv_executable or (proj / ".venv" / "bin" / "apyt-music")
     if venv_cli.is_file() and os.access(venv_cli, os.X_OK):
