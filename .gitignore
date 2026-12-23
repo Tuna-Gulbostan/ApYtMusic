@@ -1,0 +1,28 @@
+# Python & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local build artifacts (contain machine-specific venv paths)
+dist/
+build/
+
+# macOS clutter
+.DS_Store
+
+# Credentials, secrets, logs & local databases (NEVER commit!)
+browser.json
+config.json
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
